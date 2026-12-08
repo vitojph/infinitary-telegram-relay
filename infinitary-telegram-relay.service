@@ -1,0 +1,17 @@
+[Unit]
+Description=Private Telegram relay for Infinitary
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 %h/.local/share/infinitary-telegram-relay/relay.py
+LoadCredential=telegram-token:%h/.config/infinitary-telegram-relay/token
+StateDirectory=infinitary-telegram-relay
+StateDirectoryMode=0700
+UMask=0077
+Restart=on-failure
+RestartPreventExitStatus=1
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=default.target
